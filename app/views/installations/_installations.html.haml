@@ -40,8 +40,9 @@
                 = image_tag('question.png', title: 'No data available, need verification')
         %td.name
           - if installation.env == 'production' && installation.application.name == 'Nagano3'
-            = link_to(installation.name, "http://#{installation.name.downcase}.nagano.semiweb.ca", target: "_blank")
-            = link_to(image_tag('external_link.png', class:'external_link'), "http://#{installation.name.downcase}.nagano.semiweb.ca", target: "_blank")
+            - url = installation.host.present? ? installation.host : "https://#{installation.name.downcase}.nagano.ca"
+            = link_to(installation.name, url, target: "_blank")
+            = link_to(image_tag('external_link.png', class:'external_link'), url, target: "_blank")
           - else
             = installation.name
         %td= installation.env
