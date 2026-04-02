@@ -92,6 +92,9 @@ class Installation < ActiveRecord::Base
           when Net::HTTPRedirection then
             location = response['location']
             return self.ping(location, limit - 1)
+          when Net::HTTPMovedPermanently then
+            location = response['location']
+            return self.ping(location, limit - 1)
           else
             return ServerMonitor::DOWN #down status
        end
