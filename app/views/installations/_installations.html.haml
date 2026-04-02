@@ -38,6 +38,8 @@
                 = image_tag('orange_light.png', title: 'LOGIN is not working')
               - when ServerMonitor::NEED_REFRESH
                 = image_tag('question.png', title: 'No data available, need verification')
+              - when ServerMonitor::SSL_ERROR
+                = image_tag('yellow_light.png', title: "SSL certificate verify failure at #{installation.last_monitor_check}")
         %td.name
           - if installation.env == 'production' && installation.application.name == 'Nagano3'
             - url = installation.host.present? ? installation.host : "https://#{installation.name.downcase}.nagano.ca"

@@ -95,6 +95,8 @@ class Installation < ActiveRecord::Base
           else
             return ServerMonitor::DOWN #down status
        end
+    rescue OpenSSL::SSL::SSLError
+      return ServerMonitor::SSL_ERROR
     rescue Exception
       return ServerMonitor::DOWN
     end
