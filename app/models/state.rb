@@ -21,7 +21,7 @@ class State < ActiveRecord::Base
       self.commit_date = DateTime.now and return if Rails.env.test?
       return if github_repo.blank?
 
-      result = `curl -H "Authorization: token $ARMA_GITHUB_ACCESS_TOKEN" https://api.github.com/repos/$ARMA_GITHUB_USERNAME/#{github_repo}/git/commits/#{ref}`
+      result = `curl -H "Authorization: token $ARMA_GITHUB_ACCESS_TOKEN" https://api.github.com/repos/semiweb/#{github_repo}/git/commits/#{ref}`
 
       return if result.blank?
       json = JSON.parse(result) rescue return
